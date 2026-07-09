@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Kitchen",
+  "description": "Bridging ancient ayurvedic wisdom with modern clinical science to create personalized health solutions. Features a contact form, WhatsApp integration, social media links, and a personalized health tip popup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
