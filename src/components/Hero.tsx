@@ -230,7 +230,7 @@ export default function Hero({ onOpenPopup }: HeroProps) {
             {/* Visual Container Frame */}
             <div className="group relative aspect-[16/9] w-full max-w-lg overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-2xl shadow-emerald-950/15 md:aspect-[4/3]">
               <img
-                src="/src/assets/images/dr_kitchen_hero_1783328120439.jpg"
+               image: "/og-image.jpg",
                 alt="Ayurvedic herbs and bowls alongside modern clinical lab equipment, representing Dr. Kitchen's blended approach to wellness"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 referrerPolicy="no-referrer"

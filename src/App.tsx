@@ -13,6 +13,7 @@ import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import WelcomePopup from "./components/WelcomePopup";
 import WhatsAppButton from "./components/WhatsAppButton";
+import heroImage from "../assets/images/dr_kitchen_hero_1783328120439.jpg";
 
 
 const SEO = {
@@ -20,7 +21,11 @@ const SEO = {
   description:
     "Dr. Kitchen blends Vedic pulse diagnostics (Nadi Pariksha) with clinical assays and metabolic profiling to build personalized Ayurvedic wellness plans. Book a consultation today.",
   siteUrl: "https://www.drkitchen.example", // TODO: replace with real domain
-  image: "/src/assets/images/dr_kitchen_hero_1783328120439.jpg", // TODO: absolute URL in production
+<img
+  src={heroImage}
+  alt="Dr. Kitchen"
+  className="..."
+/> // TODO: absolute URL in production
 };
 
 function useDocumentSEO() {
