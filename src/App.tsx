@@ -18,14 +18,13 @@ import heroImage from "../assets/images/dr_kitchen_hero_1783328120439.jpg";
 
 const SEO = {
   title: "Dr. Kitchen | Ayurvedic Nutrition & Clinical Wellness",
+
   description:
-    "Dr. Kitchen blends Vedic pulse diagnostics (Nadi Pariksha) with clinical assays and metabolic profiling to build personalized Ayurvedic wellness plans. Book a consultation today.",
-  siteUrl: "https://www.drkitchen.example", // TODO: replace with real domain
-<img
-  src={heroImage}
-  alt="Dr. Kitchen"
-  className="..."
-/> // TODO: absolute URL in production
+    "Dr. Kitchen blends Vedic pulse diagnostics (Nadi Pariksha) with clinical assays and metabolic profiling to build personalized Ayurvedic wellness plans.",
+
+  siteUrl: "https://www.drkitchen.example",
+
+  image: "/src/assets/images/dr_kitchen_hero_1783328120439.jpg",
 };
 
 function useDocumentSEO() {

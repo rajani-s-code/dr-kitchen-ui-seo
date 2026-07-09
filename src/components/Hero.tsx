@@ -1,7 +1,7 @@
 import React from "react";
 import { Sparkles, Calendar, ArrowRight, ShieldCheck, Heart, Leaf } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-
+import heroImage from "../assets/images/dr_kitchen_hero_1783328120439.jpg";
 interface HeroProps {
   onOpenPopup: () => void;
 }
@@ -229,18 +229,18 @@ export default function Hero({ onOpenPopup }: HeroProps) {
 
             {/* Visual Container Frame */}
             <div className="group relative aspect-[16/9] w-full max-w-lg overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-2xl shadow-emerald-950/15 md:aspect-[4/3]">
-              <img
-               image: "/og-image.jpg",
-                alt="Ayurvedic herbs and bowls alongside modern clinical lab equipment, representing Dr. Kitchen's blended approach to wellness"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                referrerPolicy="no-referrer"
-                width={800}
-                height={600}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                itemProp="image"
-              />
+             <img
+    src={heroImage}
+    alt="Ayurvedic herbs and bowls alongside modern clinical lab equipment"
+    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+    referrerPolicy="no-referrer"
+    width={800}
+    height={600}
+    loading="eager"
+    fetchPriority="high"
+    decoding="async"
+    itemProp="image"
+/>
               {/* Gentle gradient for legibility under the badge */}
               <div
                 aria-hidden="true"
