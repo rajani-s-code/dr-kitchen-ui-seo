@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Sparkles, Menu, X, Stethoscope, ArrowRight } from "lucide-react";
+import { Sparkles, Menu, X, ArrowRight, Phone, Mail } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-
+ import logo from "../assets/images/amms-heal-logo.png";
 interface HeaderProps {
   onOpenPopup: () => void;
 }
@@ -57,20 +57,46 @@ export default function Header({ onOpenPopup }: HeaderProps) {
           : "border-transparent shadow-none"
       }`}
     >
+      {/* Top contact strip */}
+      <div className="hidden w-full bg-emerald-950 py-1.5 text-[11px] font-sans text-emerald-100/90 sm:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-end gap-5 px-4 sm:px-6 lg:px-8">
+          <a href="tel:+918280001234" className="flex items-center gap-1.5 transition-colors hover:text-white">
+            <Phone className="h-3 w-3" />
+            8280001234
+          </a>
+          <a href="tel:+919118619118" className="flex items-center gap-1.5 transition-colors hover:text-white">
+            <Phone className="h-3 w-3" />
+            +91 9118619118
+          </a>
+          <a
+            href="mailto:amms.healthcare@gmail.com"
+            className="flex items-center gap-1.5 transition-colors hover:text-white"
+          >
+            <Mail className="h-3 w-3" />
+            amms.healthcare@gmail.com
+          </a>
+        </div>
+      </div>
+
       <div className="mx-auto flex h-[92px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo / Brand */}
-        <a href="#" aria-label="Dr. Kitchen — back to top" className="group flex items-center gap-3">
+        <a href="#" aria-label="AMMS Heal — back to top" className="group flex items-center gap-3">
           <motion.div
             whileHover={reduceMotion ? undefined : { scale: 1.06, rotate: -6 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
-            className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-900/20"
+            className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl shadow-md shadow-emerald-900/20"
           >
-            <Stethoscope className="h-7 w-7" />
+          
+           <img
+  src={logo}
+  alt="Dr. Kitchen Logo"
+  className="h-full w-full object-contain"
+/>
           </motion.div>
           <div className="flex flex-col text-left">
             <span className="font-display text-[26px] font-bold leading-tight tracking-tight text-emerald-950 sm:text-[28px]">
-              Dr. Kitchen
+              AMMS Heal
             </span>
             <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-600 sm:text-[11px]">
               Ancient Wisdom • Modern Science
@@ -93,8 +119,6 @@ export default function Header({ onOpenPopup }: HeaderProps) {
                 }`}
               >
                 {item.label}
-                {/* Animated underline: slides smoothly between active links,
-                    and grows from center on hover for inactive ones. */}
                 {isActive ? (
                   <motion.span
                     layoutId="nav-underline"
@@ -222,6 +246,32 @@ export default function Header({ onOpenPopup }: HeaderProps) {
                   </motion.a>
                 ))}
               </nav>
+
+              {/* Mobile contact info */}
+              <div className="flex flex-col gap-2 border-t border-emerald-50 pt-5 text-left">
+                <a
+                  href="tel:+918280001234"
+                  className="flex items-center gap-2 font-sans text-sm text-emerald-900/80"
+                >
+                  <Phone className="h-4 w-4 text-emerald-700" />
+                  8280001234
+                </a>
+                <a
+                  href="tel:+919118619118"
+                  className="flex items-center gap-2 font-sans text-sm text-emerald-900/80"
+                >
+                  <Phone className="h-4 w-4 text-emerald-700" />
+                  +91 9118619118
+                </a>
+                <a
+                  href="mailto:amms.healthcare@gmail.com"
+                  className="flex items-center gap-2 font-sans text-sm text-emerald-900/80"
+                >
+                  <Mail className="h-4 w-4 text-emerald-700" />
+                  amms.healthcare@gmail.com
+                </a>
+              </div>
+
               <div className="flex flex-col gap-3 border-t border-emerald-50 pt-5">
                 <motion.button
                   initial={{ opacity: 0, y: 8 }}

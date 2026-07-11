@@ -1,7 +1,11 @@
 import React, { useState } from "react";
-import { Activity, ShieldCheck, ClipboardCheck, Sparkles, AlertCircle, Copy, HelpCircle, Heart, HeartPulse } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { DiagnosticResult } from "../types";
+import { Activity, ClipboardCheck, Sparkles, AlertCircle, Heart, HeartPulse } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+
+import nadiPulseImage from "../assets/images/nadi_pulse_diagnosis.jpg";
+import metabolicConsultImage from "../assets/images/metabolic_consultation.jpg";
+import reflexologyImage from "../assets/images/reflexology_session.jpg";
+import clinicalLabImage from "../assets/images/clinical_lab_diagnostics.jpg";
 
 const SERVICES_DATA = [
   {
@@ -30,103 +34,15 @@ const SERVICES_DATA = [
   },
 ];
 
-const SIMULATED_PROFILES: DiagnosticResult[] = [
-  {
-    vata: 55,
-    pitta: 25,
-    kapha: 20,
-    prakriti: "Vata-Dominant Prakriti",
-    description: "Your pulse indicates an excess of Air and Ether elements. This usually manifests as high creativity and sensitivity, but can lead to physical fatigue, cold extremities, dry skin, and irregular digestion when imbalanced.",
-    recommendations: [
-      "Favor warm, moist, well-cooked meals. Avoid raw, dry, cold salads.",
-      "Incorporate healthy fats like grass-fed ghee, sesame oil, and warm soups.",
-      "Spice your food with warming herbs: fresh ginger, cardamom, cumin, and a pinch of rock salt.",
-      "Prioritize consistent, restful sleep and gentle, grounding exercises (like restorative yoga)."
-    ]
-  },
-  {
-    vata: 20,
-    pitta: 60,
-    kapha: 20,
-    prakriti: "Pitta-Dominant Prakriti",
-    description: "Your pulse indicates a concentration of Fire and Water elements. This gives you strong metabolism, natural charisma, and sharp intelligence, but can cause acidity, hot flushes, skin rashes, and irritability when aggravated.",
-    recommendations: [
-      "Favor cooling, refreshing foods. Limit spicy, sour, fried, and fermented dishes.",
-      "Sip room-temperature coconut water or mint-infused water to soothe internal heat.",
-      "Incorporate cooling oils like coconut oil or olive oil in your food preparation.",
-      "Use sweet, mild spices: coriander, fennel, cardamom, and fresh cilantro."
-    ]
-  },
-  {
-    vata: 20,
-    pitta: 20,
-    kapha: 60,
-    prakriti: "Kapha-Dominant Prakriti",
-    description: "Your pulse indicates a prominence of Earth and Water elements. This lends you excellent physical strength, endurance, and a calm, loyal temperament, but can lead to slow metabolism, weight retention, congestion, and lethargy when imbalanced.",
-    recommendations: [
-      "Favor light, warm, dry, and stimulating meals. Avoid heavy, oily, sugary dairy.",
-      "Enjoy bitter, astringent, and highly spiced foods to stimulate your cellular fire.",
-      "Drink warm water with honey and black pepper early in the morning.",
-      "Engage in vigorous daily exercise and seek out exciting, warm environments."
-    ]
-  }
-];
-
 export default function Services() {
   const [activeTab, setActiveTab] = useState<"nadi" | "metabolic" | "reflexology" | "clinical">("nadi");
-  const [simulationState, setSimulationState] = useState<"idle" | "measuring" | "completed">("idle");
-  const [pulseNodePressed, setPulseNodePressed] = useState<boolean[]>([false, false, false]);
-  const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
-  const [copied, setCopied] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  const startMeasuring = () => {
-    setSimulationState("measuring");
-    setPulseNodePressed([false, false, false]);
-    setDiagnosticResult(null);
-
-    // Simulate measuring steps
-    setTimeout(() => {
-      setPulseNodePressed([true, false, false]);
-    }, 1200);
-
-    setTimeout(() => {
-      setPulseNodePressed([true, true, false]);
-    }, 2400);
-
-    setTimeout(() => {
-      setPulseNodePressed([true, true, true]);
-    }, 3600);
-
-    setTimeout(() => {
-      // Pick a random profile
-      const randomIdx = Math.floor(Math.random() * SIMULATED_PROFILES.length);
-      setDiagnosticResult(SIMULATED_PROFILES[randomIdx]);
-      setSimulationState("completed");
-    }, 4800);
-  };
-
-  const resetMeasuring = () => {
-    setSimulationState("idle");
-    setPulseNodePressed([false, false, false]);
-    setDiagnosticResult(null);
-  };
-
-  const handleCopyResults = () => {
-    if (!diagnosticResult) return;
-    const text = `Dr. Kitchen Diagnostic Report:\nProfile: ${diagnosticResult.prakriti}\n- Vata: ${diagnosticResult.vata}%\n- Pitta: ${diagnosticResult.pitta}%\n- Kapha: ${diagnosticResult.kapha}%\nRecommendations:\n${diagnosticResult.recommendations.map(r => `* ${r}`).join("\n")}`;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const fillFormWithResults = () => {
-    if (!diagnosticResult) return;
     const messageField = document.getElementById("contact-message") as HTMLTextAreaElement;
-    const subjectField = document.getElementById("contact-subject") as HTMLInputElement;
+    const subjectField = document.getElementById("contact-subject") as HTMLSelectElement;
     if (messageField && subjectField) {
       subjectField.value = "Ayurvedic Pulse Diagnosis Review";
-      messageField.value = `I just ran the Dr. Kitchen Ayurvedic Pulse Diagnosis Simulator! My profile was: ${diagnosticResult.prakriti} (Vata: ${diagnosticResult.vata}%, Pitta: ${diagnosticResult.pitta}%, Kapha: ${diagnosticResult.kapha}%).\n\nI would love to arrange a formal consultation to validate this pulse reading with your medical doctors and receive a customized metabolic nutrition protocol!`;
+      messageField.value = "I would love to book an in-person Nadi Pariksha pulse diagnosis session with your medical doctors and receive a customized metabolic nutrition protocol!";
     }
     const contactSection = document.querySelector("#contact");
     if (contactSection) {
@@ -165,10 +81,7 @@ export default function Services() {
             {SERVICES_DATA.map((srv) => (
               <button
                 key={srv.id}
-                onClick={() => {
-                  setActiveTab(srv.id as any);
-                  if (srv.id !== "nadi") resetMeasuring();
-                }}
+                onClick={() => setActiveTab(srv.id as any)}
                 className={`relative flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-5 text-left transition-all sm:p-6 ${
                   activeTab === srv.id
                     ? "border-emerald-200 bg-white shadow-md"
@@ -230,245 +143,55 @@ export default function Services() {
                   transition={{ duration: 0.25 }}
                   className="space-y-6"
                 >
-                  {/* Header of Interactive Module */}
+                  {/* Header of Module */}
                   <div className="flex items-center justify-between border-b border-emerald-50 pb-4">
                     <div className="text-left">
                       <h3 className="flex items-center gap-2 font-display text-lg font-bold text-emerald-950">
-                        <HeartPulse className="h-5 w-5 animate-pulse text-emerald-700" />
-                        Nadi Pulse Diagnostic Engine
+                        <HeartPulse className="h-5 w-5 text-emerald-700" />
+                        Nadi Pariksha — Pulse Diagnosis
                       </h3>
                       <p className="font-sans text-xs text-emerald-900/60">
-                        Ayurvedic pulse analysis simulation
+                        A hands-on Ayurvedic reading performed in-clinic by our practitioners
                       </p>
                     </div>
                     <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-700">
-                      Interactive
+                      In-Clinic
                     </span>
                   </div>
 
-                  {/* Simulated Device Body */}
-                  {simulationState === "idle" && (
-                    <div className="space-y-6 py-12 text-center">
-                      <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-700">
-                        <HeartPulse className="h-10 w-10 text-emerald-700" />
-                        {!reduceMotion && (
-                          <motion.span
-                            animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}
-                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            className="absolute inset-0 rounded-full border-2 border-emerald-500"
-                          />
-                        )}
-                      </div>
-                      <div className="mx-auto max-w-md space-y-2">
-                        <h4 className="font-display text-base font-bold text-emerald-950">
-                          Check Your Dosha Balance
-                        </h4>
-                        <p className="font-sans text-xs leading-relaxed text-emerald-900/70">
-                          To run the Vedic pulse diagnostic simulator, we will analyze standard
-                          energetic frequencies. Place your wrist near the sensor array, then
-                          click "Begin Pulse Analysis" below.
-                        </p>
-                      </div>
-                      <motion.button
-                        whileHover={{ scale: 1.04, y: -1 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={startMeasuring}
-                        className="cursor-pointer rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 px-6 py-3 font-display text-xs font-bold text-white shadow-md shadow-emerald-900/20 transition-shadow hover:shadow-lg"
-                      >
-                        Begin Pulse Analysis
-                      </motion.button>
+                  {/* Real clinic photo */}
+                  <div className="overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-emerald-950/10">
+                    <img
+                      src={nadiPulseImage}
+                      alt="A practitioner performing a Nadi Pariksha pulse reading on a patient's wrist at Dr. Kitchen clinic"
+                      className="h-64 w-full object-cover sm:h-80"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <p className="text-left font-sans text-sm leading-relaxed text-emerald-900/80">
+                    Our practitioners read the radial pulse at three distinct points on the
+                    wrist to assess Vata, Pitta, and Kapha balance — the same technique shown
+                    above at our clinic. This reading, paired with your clinical biomarkers,
+                    forms the foundation of your personalized nutrition plan.
+                  </p>
+
+                  {/* Final Action integration */}
+                  <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-emerald-100/30 bg-emerald-50/40 p-4 sm:flex-row sm:items-center">
+                    <div className="flex items-center gap-2 text-left">
+                      <AlertCircle className="h-4 w-4 shrink-0 text-emerald-700" />
+                      <span className="font-sans text-[11px] leading-tight text-emerald-900/70">
+                        Pulse diagnosis is performed in person by our practitioners — book a
+                        visit to get your reading.
+                      </span>
                     </div>
-                  )}
-
-                  {simulationState === "measuring" && (
-                    <div className="space-y-8 py-10">
-                      {/* Pulsing Waves Graphics */}
-                      <div className="flex h-16 items-end justify-center gap-1.5">
-                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((i) => (
-                          <motion.div
-                            key={i}
-                            animate={reduceMotion ? undefined : { height: ["15%", "90%", "15%"] }}
-                            transition={{
-                              duration: 0.8 + Math.sin(i) * 0.3,
-                              repeat: Infinity,
-                              ease: "easeInOut",
-                              delay: i * 0.05,
-                            }}
-                            className="w-1.5 rounded-full bg-gradient-to-t from-emerald-700 to-emerald-500"
-                          />
-                        ))}
-                      </div>
-
-                      {/* Sensor Touch Indicators */}
-                      <div className="mx-auto max-w-md">
-                        <h4 className="mb-4 text-center font-display text-xs font-bold text-emerald-950">
-                          Calibrating Wrist Radial Sensor Points
-                        </h4>
-                        <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                          {[
-                            { pressed: pulseNodePressed[0], label: "Vata Point", waiting: "Calibrating..." },
-                            { pressed: pulseNodePressed[1], label: "Pitta Point", waiting: "Waiting..." },
-                            { pressed: pulseNodePressed[2], label: "Kapha Point", waiting: "Waiting..." },
-                          ].map((node) => (
-                            <div
-                              key={node.label}
-                              className={`rounded-xl border p-3 text-center transition-all ${
-                                node.pressed
-                                  ? "border-emerald-200 bg-emerald-50"
-                                  : "border-emerald-50 bg-transparent"
-                              }`}
-                            >
-                              <div className="relative mx-auto mb-2 h-3 w-3">
-                                {node.pressed && !reduceMotion && (
-                                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
-                                )}
-                                <div
-                                  className={`h-3 w-3 rounded-full ${
-                                    node.pressed ? "bg-emerald-700" : "bg-emerald-200"
-                                  }`}
-                                />
-                              </div>
-                              <span className="block font-display text-[10px] font-bold text-emerald-950">
-                                {node.label}
-                              </span>
-                              <span className="block font-sans text-[8px] text-emerald-900/60">
-                                {node.pressed ? "Synchronized" : node.waiting}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <p className="animate-pulse text-center font-sans text-[10px] uppercase tracking-widest text-emerald-900/50">
-                        Analyzing harmonic cardiac frequencies...
-                      </p>
-                    </div>
-                  )}
-
-                  {simulationState === "completed" && diagnosticResult && (
-                    <div aria-live="polite" className="space-y-6 text-left">
-                      {/* Header Summary */}
-                      <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-emerald-100/50 p-5 sm:flex-row sm:items-center">
-                        <div className="text-left">
-                          <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-emerald-700">
-                            Pulse Analysis Report
-                          </span>
-                          <h4 className="mt-1 font-display text-lg font-bold text-emerald-950">
-                            {diagnosticResult.prakriti}
-                          </h4>
-                        </div>
-                        <div className="flex gap-2">
-                          <button
-                            onClick={handleCopyResults}
-                            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-3 py-2 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-50"
-                            title="Copy Report Details"
-                          >
-                            <Copy className="h-3.5 w-3.5" />
-                            {copied ? "Copied" : "Copy"}
-                          </button>
-                          <button
-                            onClick={resetMeasuring}
-                            className="cursor-pointer rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition-shadow hover:shadow-md"
-                          >
-                            Measure Again
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Dosha Progress Bars */}
-                      <div className="space-y-3">
-                        <h5 className="text-left font-display text-xs font-bold uppercase tracking-wider text-emerald-950">
-                          Dosha Profile Distribution
-                        </h5>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                          {/* Vata Bar */}
-                          <div>
-                            <div className="mb-1 flex justify-between font-sans text-xs font-medium text-emerald-950">
-                              <span>Vata (Air/Ether)</span>
-                              <span className="font-mono text-emerald-700">{diagnosticResult.vata}%</span>
-                            </div>
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-emerald-50">
-                              <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${diagnosticResult.vata}%` }}
-                                transition={{ duration: 1.2, ease: "easeOut" }}
-                                className="h-full rounded-full bg-emerald-700"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Pitta Bar */}
-                          <div>
-                            <div className="mb-1 flex justify-between font-sans text-xs font-medium text-emerald-950">
-                              <span>Pitta (Fire/Water)</span>
-                              <span className="font-mono text-amber-700">{diagnosticResult.pitta}%</span>
-                            </div>
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-amber-50">
-                              <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${diagnosticResult.pitta}%` }}
-                                transition={{ duration: 1.2, ease: "easeOut", delay: 0.15 }}
-                                className="h-full rounded-full bg-amber-600"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Kapha Bar */}
-                          <div>
-                            <div className="mb-1 flex justify-between font-sans text-xs font-medium text-emerald-950">
-                              <span>Kapha (Earth/Water)</span>
-                              <span className="font-mono text-blue-700">{diagnosticResult.kapha}%</span>
-                            </div>
-                            <div className="h-2 w-full overflow-hidden rounded-full bg-blue-50">
-                              <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${diagnosticResult.kapha}%` }}
-                                transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
-                                className="h-full rounded-full bg-blue-500"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Description Paragraph */}
-                      <p className="border-t border-emerald-50 pt-4 text-left font-sans text-xs leading-relaxed text-emerald-900/80 sm:text-sm">
-                        {diagnosticResult.description}
-                      </p>
-
-                      {/* Diet recommendations */}
-                      <div className="space-y-2 text-left">
-                        <h5 className="font-display text-xs font-bold uppercase tracking-wider text-emerald-950">
-                          Initial Cellular Nutrition Advice
-                        </h5>
-                        <ul className="space-y-1.5">
-                          {diagnosticResult.recommendations.map((rec, idx) => (
-                            <li key={idx} className="flex items-start gap-2.5 font-sans text-xs leading-relaxed text-emerald-900/75">
-                              <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                              <span>{rec}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Final Action integration */}
-                      <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-emerald-100/30 bg-emerald-50/40 p-4 sm:flex-row sm:items-center">
-                        <div className="flex items-center gap-2 text-left">
-                          <AlertCircle className="h-4 w-4 shrink-0 text-emerald-700" />
-                          <span className="font-sans text-[11px] leading-tight text-emerald-900/70">
-                            This is a simulation. Consult our medical experts to secure precise
-                            clinical laboratory assays.
-                          </span>
-                        </div>
-                        <button
-                          onClick={fillFormWithResults}
-                          className="shrink-0 cursor-pointer rounded-lg bg-gradient-to-r from-emerald-700 to-emerald-600 px-4 py-2 font-display text-[10px] font-bold text-white shadow-sm transition-shadow hover:shadow-md"
-                        >
-                          Consult Doctor with these Results
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                    <button
+                      onClick={fillFormWithResults}
+                      className="shrink-0 cursor-pointer rounded-lg bg-gradient-to-r from-emerald-700 to-emerald-600 px-4 py-2 font-display text-[10px] font-bold text-white shadow-sm transition-shadow hover:shadow-md"
+                    >
+                      Book a Pulse Diagnosis Session
+                    </button>
+                  </div>
                 </motion.div>
               ) : activeTab === "metabolic" ? (
                 <motion.div
@@ -506,6 +229,14 @@ export default function Services() {
                         thyroid fatigue and hormone disruptions.
                       </p>
                     </div>
+                  </div>
+                  <div className="overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-emerald-950/10">
+                    <img
+                      src={metabolicConsultImage}
+                      alt="Doctor and clinical team reviewing a patient's nutrition consultation at Dr. Kitchen clinic"
+                      className="h-64 w-full object-cover sm:h-80"
+                      loading="lazy"
+                    />
                   </div>
                 </motion.div>
               ) : activeTab === "reflexology" ? (
@@ -545,6 +276,14 @@ export default function Services() {
                       </p>
                     </li>
                   </ul>
+                  <div className="overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-emerald-950/10">
+                    <img
+                      src={reflexologyImage}
+                      alt="Reflexology station at Dr. Kitchen clinic with patients waiting"
+                      className="h-64 w-full object-cover sm:h-80"
+                      loading="lazy"
+                    />
+                  </div>
                 </motion.div>
               ) : (
                 <motion.div
@@ -580,6 +319,14 @@ export default function Services() {
                       <span>IGG/IGE Food Sensitivity Screen</span>
                       <span>Immunological Assay</span>
                     </div>
+                  </div>
+                  <div className="overflow-hidden rounded-2xl border-4 border-white shadow-lg shadow-emerald-950/10">
+                    <img
+                      src={clinicalLabImage}
+                      alt="Clinical diagnostics lab partner counter inside Dr. Kitchen clinic"
+                      className="h-64 w-full object-cover sm:h-80"
+                      loading="lazy"
+                    />
                   </div>
                 </motion.div>
               )}

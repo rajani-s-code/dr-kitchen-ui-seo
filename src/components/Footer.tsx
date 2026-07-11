@@ -1,6 +1,6 @@
 import React from "react";
-import { Facebook, Twitter, Instagram, Linkedin, Youtube, Stethoscope, ArrowUp } from "lucide-react";
-
+import { Facebook, Twitter, Instagram, Linkedin, Youtube, ArrowUp, Phone, Mail } from "lucide-react";
+import logo from "../assets/images/amms-heal-logo.png";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -43,8 +43,11 @@ export default function Footer() {
     >
       {/* Structured data for search engines: name, logo, and social profiles
           (sameAs) help establish an entity presence / knowledge panel. */}
-      <meta itemProp="name" content="Dr. Kitchen" />
+      <meta itemProp="name" content="AMMS Heal" />
       <meta itemProp="url" content="https://www.drkitchen.example" />
+      <meta itemProp="logo" content="/amms-heal-logo.png" />
+      <meta itemProp="telephone" content="+91 9118619118" />
+      <meta itemProp="email" content="amms.healthcare@gmail.com" />
       {socialLinks.map((social) => (
         <meta key={`sameAs-${social.label}`} itemProp="sameAs" content={social.href} />
       ))}
@@ -55,12 +58,16 @@ export default function Footer() {
           {/* Column 1: Brand details */}
           <div className="space-y-6 lg:col-span-5">
             <a href="#" onClick={handleLogoClick} className="group flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-800 bg-emerald-900 text-emerald-400 transition-colors group-hover:bg-emerald-800">
-                <Stethoscope className="h-5 w-5" />
+              <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-emerald-800 bg-emerald-900 transition-colors group-hover:bg-emerald-800">
+                <img
+  src={logo}
+  alt="Dr. Kitchen Logo"
+  className="h-12 w-12 object-contain"
+/>
               </div>
               <div className="flex flex-col text-left">
                 <span className="font-display text-xl font-bold tracking-tight text-white">
-                  Dr. Kitchen
+                  AMMS Heal
                 </span>
                 <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-emerald-400">
                   Ancient Wisdom • Modern Science
@@ -72,6 +79,31 @@ export default function Footer() {
               We merge millennia-old diagnostic sciences with contemporary microscopic
               biochemical assays to build highly structured, fully personalized recovery plans.
             </p>
+
+            {/* Contact details */}
+            <div className="space-y-2 pt-1">
+              <a
+                href="tel:+918280001234"
+                className="flex items-center gap-2 font-sans text-xs text-emerald-100/70 transition-colors hover:text-white"
+              >
+                <Phone className="h-3.5 w-3.5 text-emerald-400" />
+                8280001234
+              </a>
+              <a
+                href="tel:+919118619118"
+                className="flex items-center gap-2 font-sans text-xs text-emerald-100/70 transition-colors hover:text-white"
+              >
+                <Phone className="h-3.5 w-3.5 text-emerald-400" />
+                +91 9118619118
+              </a>
+              <a
+                href="mailto:amms.healthcare@gmail.com"
+                className="flex items-center gap-2 font-sans text-xs text-emerald-100/70 transition-colors hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5 text-emerald-400" />
+                amms.healthcare@gmail.com
+              </a>
+            </div>
 
             {/* Social Icons */}
             <div className="flex items-center gap-2.5 pt-2">
@@ -155,11 +187,11 @@ export default function Footer() {
         <div className="space-y-2 pb-6 pt-8 text-left text-[10px] leading-relaxed text-emerald-100/40">
           <p>
             <strong>Disclaimer:</strong> The entire contents of this website are based upon the
-            opinions of Dr. Kitchen clinical professionals, unless otherwise noted. The
+            opinions of AMMS Heal clinical professionals, unless otherwise noted. The
             information on this website is not intended to replace a one-on-one relationship
             with a qualified health care professional and is not intended as medical advice. It
             is intended as a sharing of knowledge and information from the research and
-            experience of Dr. Kitchen diagnostics.
+            experience of AMMS Heal diagnostics.
           </p>
           <p>
             * These statements have not been evaluated by the Food and Drug Administration.
@@ -171,7 +203,7 @@ export default function Footer() {
         {/* Copyright & back-to-top */}
         <div className="flex flex-col items-center gap-5 border-t border-emerald-900/30 pt-6 text-left text-[10px] text-emerald-100/40 sm:flex-row sm:justify-between">
           <div className="flex flex-col items-center gap-1 sm:items-start">
-            <p>&copy; {currentYear} Dr. Kitchen Medical Sciences. All rights reserved.</p>
+            <p>&copy; {currentYear} AMMS Heal — Ancient & Modern Medical Sciences. All rights reserved.</p>
             <p className="flex items-center gap-1">
               <span>Powered by</span>
               <span className="font-semibold text-emerald-300">Vedic Clinical Science Network</span>

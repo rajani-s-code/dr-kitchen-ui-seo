@@ -323,11 +323,14 @@ export default function ContactForm() {
                     Quick Contact
                   </h4>
                   <div className="space-y-0.5">
-                    <a href="tel:+15550199" className="block font-mono text-xs text-emerald-900 hover:text-emerald-700">
-                      P: +1 (555) 0199
+                    <a href="tel:+918280001234" className="block font-mono text-xs text-emerald-900 hover:text-emerald-700">
+                      P: 8280001234
                     </a>
-                    <a href="mailto:care@drkitchen.com" className="block font-mono text-xs text-emerald-900 hover:text-emerald-700">
-                      E: care@drkitchen.com
+                    <a href="tel:+919118619118" className="block font-mono text-xs text-emerald-900 hover:text-emerald-700">
+                      P: +91 9118619118
+                    </a>
+                    <a href="mailto:amms.healthcare@gmail.com" className="block font-mono text-xs text-emerald-900 hover:text-emerald-700">
+                      E: amms.healthcare@gmail.com
                     </a>
                   </div>
                 </div>
@@ -364,7 +367,7 @@ export default function ContactForm() {
                 className="absolute top-1/4 left-1/3 bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg shadow-md font-display text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-default"
               >
                 <Landmark className="h-3 w-3" />
-                Dr. Kitchen Clinic
+                AMMS Heal Clinic
               </motion.div>
               
               {/* Park Vector */}
